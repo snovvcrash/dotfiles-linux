@@ -109,9 +109,11 @@ ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#999999"
 #export FZF_DEFAULT_COMMAND="rg --files --follow --hidden --glob '!.git'"
 export FZF_DEFAULT_COMMAND="fd -HLt f --strip-cwd-prefix -E .git"
 export FZF_DEFAULT_OPTS="--highlight-line --info=inline-right --cycle --border=none"
-export FZF_CTRL_R_OPTS="--wrap --height=~30%"
 export FZF_CTRL_T_OPTS="--preview='batcat -n --color=always {}' --height=100% --bind shift-up:preview-page-up,shift-down:preview-page-down"
 #export FZF_TMUX_OPTS="-p"
+## Use `--height=~30%` everywhere by default or hijack and replace the `--height=` fzf option with a plugin for a smart height
+#export FZF_CTRL_R_OPTS="--wrap --height=~30%"
+source ~/.dotfiles/zsh/plugins/fzf-inline-height.zsh
 
 # Case-insensitive fzf-completion fix
 ci-tab() {
