@@ -19,3 +19,6 @@ sudo usermod -aG docker ${USER}
 colorecho 'Re-login'
 colorecho 'Run "docker run --rm hello-world"'
 colorecho 'Install docker-compose: https://docs.docker.com/compose/install/#install-compose-on-linux-systems'
+
+mkdir -p ~/.oh-my-zsh/completions
+docker completion zsh > ~/.oh-my-zsh/completions/_docker
